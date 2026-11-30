@@ -64,3 +64,30 @@
     });
   }
 })();
+
+/* Menu compacto no celular ao rolar a página */
+(function () {
+  var top = document.querySelector('.top');
+  if (!top) return;
+  var mq = window.matchMedia('(max-width: 600px)');
+  var compact = false, ticking = false;
+
+  function measure() {
+    if (!mq.matches) { document.body.style.removeProperty('--toph'); return; }
+    var was = top.classList.contains('is-compact');
+    top.classList.remove('is-compact');
+    document.body.style.setProperty('--toph', top.offsetHeight + 'px');
+    if (was) top.classList.add('is-compact');
+  }
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var want = mq.matches && (compact ? y > 20 : y > 80);
+    if (want !== compact) { compact = want; top.classList.toggle('is-compact', compact); }
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('resize', function () { measure(); update(); });
+  measure(); update();
+})();

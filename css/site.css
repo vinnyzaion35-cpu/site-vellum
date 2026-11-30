@@ -331,3 +331,19 @@ p{margin:0 0 1em}
 .nap:hover{box-shadow:0 20px 44px rgba(23,38,64,.12)}
 .foot a{text-decoration:none;transition:color .2s}.foot a:hover{color:#8fd0ff}
 .js [data-reveal]{transition:opacity .7s ease var(--d,0ms),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .25s ease,box-shadow .3s,border-color .3s,background .25s,color .25s}
+
+/* ==== Menu compacto no celular ao rolar ==== */
+@media (max-width:600px){
+ .top{position:fixed;left:0;right:0;top:0;transition:box-shadow .3s}
+ body{padding-top:var(--toph,98px)}
+ html{scroll-padding-top:52px}
+ .brand{max-height:60px;overflow:hidden;transition:max-height .3s ease,opacity .25s ease,margin .3s ease}
+ .topin{transition:min-height .3s ease}
+ .nav>a,.dd>summary{transition:min-height .3s ease,padding .3s ease,font-size .3s ease,background .2s}
+ .top.is-compact{box-shadow:0 4px 16px rgba(23,38,64,.12)}
+ .top.is-compact .topin{min-height:0}
+ .top.is-compact .brand{max-height:0;opacity:0;margin:0}
+ .top.is-compact .nav{padding:2px 0}
+ .top.is-compact .nav>a,.top.is-compact .dd>summary{min-height:32px;padding:3px 6px;font-size:13px}
+}
+@media (max-width:600px){.top.is-compact .nav{padding:0}.top.is-compact .nav>a,.top.is-compact .dd>summary{min-height:30px;padding:2px 6px}}
