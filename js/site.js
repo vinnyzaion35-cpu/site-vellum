@@ -2,6 +2,15 @@
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Marca automaticamente os blocos que aparecem ao rolar
+  var auto = '.band h2, .band .intro, .band .eyebrow, .band .ph, .espfoto, .card, .steps li, .checks li, .faq, .nap, .ctain, .stats .statsin';
+  document.querySelectorAll(auto).forEach(function (el) {
+    if (el.hasAttribute('data-reveal')) return;
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.setAttribute('data-reveal', '');
+    if (/^(A|LI|DETAILS)$/.test(el.tagName)) el.style.setProperty('--d', Math.min(i * 70, 420) + 'ms');
+  });
+
   // Revela os blocos ao entrar na tela
   var items = document.querySelectorAll('[data-reveal]');
   if (!('IntersectionObserver' in window) || reduce) {
